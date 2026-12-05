@@ -12,8 +12,30 @@
 .seal span{display:block;font-size:10px;letter-spacing:1px;white-space:nowrap}
 .seal b{display:block;font:italic 21px/1.2 var(--serif);white-space:nowrap;letter-spacing:0}
 @media(max-width:750px){.seal{width:101px;height:101px;left:0;bottom:5px;gap:5px}.seal span{font-size:9px;letter-spacing:.7px}.seal b{font-size:19px}}
+
+/* A little atmosphere around our next chapter. */
+body{isolation:isolate}
+.shell{position:relative;z-index:1}
+.romantic-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.romantic-sky::before,.romantic-sky::after{content:"";position:absolute;width:65vmax;height:65vmax;border-radius:50%;filter:blur(45px);opacity:.5;animation:blush-drift 24s ease-in-out infinite alternate}
+.romantic-sky::before{top:-38vmax;left:-18vmax;background:radial-gradient(circle,#e8aac66b,transparent 68%)}
+.romantic-sky::after{right:-28vmax;bottom:-35vmax;background:radial-gradient(circle,#d9b1de70,transparent 68%);animation-delay:-12s}
+.petals{z-index:0}
+.petals i{background:#b9759238;will-change:transform}
+.sky-spark{position:absolute;color:#b48466;opacity:0;animation:sky-twinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay);font-size:var(--size)}
+.sky-heart{position:absolute;bottom:-35px;color:#b4799240;font-size:var(--size);animation:sky-rise var(--duration) linear infinite;animation-delay:var(--delay)}
+.tap-ripple{position:fixed;z-index:100;pointer-events:none;width:32px;height:32px;border:1px solid #b4799299;border-radius:50%;margin:-16px;animation:tap-bloom .65s ease-out forwards}
+.tap-spark{position:fixed;z-index:101;pointer-events:none;font-size:var(--size);color:var(--color);line-height:1;animation:tap-flight .85s ease-out forwards}
+button:active{filter:brightness(.97)}
+@keyframes blush-drift{to{transform:translate(12vw,10vh) scale(1.15)}}
+@keyframes sky-twinkle{0%,100%{opacity:0;transform:scale(.65) rotate(-12deg)}45%,60%{opacity:.55;transform:scale(1) rotate(12deg)}}
+@keyframes sky-rise{from{transform:translate(0,0) rotate(-12deg);opacity:0}10%,80%{opacity:.8}to{transform:translate(35px,-110vh) rotate(22deg);opacity:0}}
+@keyframes tap-bloom{from{transform:scale(.25);opacity:.7}to{transform:scale(2.6);opacity:0}}
+@keyframes tap-flight{from{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{opacity:.9}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1.1);opacity:0}}
+@media(max-width:750px){.romantic-sky::before,.romantic-sky::after{filter:blur(25px)}}
+@media(prefers-reduced-motion:reduce){.romantic-sky,.tap-ripple,.tap-spark{display:none}}
 </style></head><body>
-<div class="petals" aria-hidden="true"></div><div class="shell">
+<div class="romantic-sky" aria-hidden="true"></div><div class="petals" aria-hidden="true"></div><div class="shell">
 <header class="topbar"><div class="wordmark">Hayley <span>&</span> Jann <span>♡</span></div><div class="top-right"><span class="date-top">DECEMBER 12, 2026</span></div></header>
 <nav class="steps" aria-label="Your next chapter"><button data-step="0" aria-current="step">Welcome</button><button data-step="1">Adventure</button><button data-step="2">Dinner</button><button data-step="3">Our day</button></nav>
 <main id="main">
@@ -54,5 +76,28 @@ $('share-plan').onclick=async()=>{if(navigator.share){try{await navigator.share(
 $('calendar').onclick=()=>{const a=adventures[state.adventure],escape=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;'),dtstamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z'),start=a.hour===12?'20261212T200000Z':'20261212T210000Z',ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hayley and Jann//Our Next Chapter//EN','BEGIN:VEVENT','UID:hj-monthsary-20261212-'+state.adventure+'@jannplans','DTSTAMP:'+dtstamp,'DTSTART:'+start,'SUMMARY:Our Next Chapter ♡','LOCATION:'+escape(a.name+', '+a.location),'DESCRIPTION:'+escape(shareText()),'END:VEVENT','END:VCALENDAR'].join('\r\n');const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Hayley-and-Jann-December-12.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Calendar keepsake ready. Pickup time is tentative.');};
 $('confirm-plan').onclick=()=>{state.confirmed=true;save();renderPlan();hearts($('plan-title'));$('share-plan').focus({preventScroll:true});toast('It’s a date, princess. ♡');};$('edit-plan').onclick=()=>{state.confirmed=false;save();go(2);};$('begin').onclick=e=>{hearts(e.currentTarget);go(1);};$('adventure-next').onclick=()=>go(2);$('food-next').onclick=()=>go(3);document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(Number(b.dataset.back)));document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(Number(b.dataset.step)));
 function loveNote(){$('love-dialog').showModal();} $('secret-heart').onclick=loveNote;$('mystery-heart').onclick=loveNote;$('close-love').onclick=()=>$('love-dialog').close();$('love-dialog').addEventListener('click',e=>{if(e.target===$('love-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-for(let i=0;i<7;i++){const p=document.createElement('i');p.style.left=(i*15+4)+'%';p.style.animationDelay=(-i*4)+'s';p.style.animationDuration=(24+i*2)+'s';document.querySelector('.petals').append(p);}setInterval(updateCountdown,30000);if(!validFood())state.confirmed=false;go(state.step,false);
+const sky=document.querySelector('.romantic-sky');
+for(let i=0;i<16;i++){
+ const star=document.createElement('span');star.className='sky-spark';star.textContent=i%3?'✧':'·';
+ star.style.cssText='left:'+(3+Math.random()*94)+'%;top:'+(Math.random()*100)+'%;--size:'+(12+Math.random()*10)+'px;--duration:'+(4+Math.random()*5)+'s;--delay:'+(-Math.random()*12)+'s';sky.append(star);
+}
+for(let i=0;i<5;i++){
+ const heart=document.createElement('span');heart.className='sky-heart';heart.textContent='♡';
+ heart.style.cssText='left:'+(8+i*19)+'%;--size:'+(15+i*2)+'px;--duration:'+(32+i*4)+'s;--delay:'+(-i*9)+'s';sky.append(heart);
+}
+for(let i=0;i<11;i++){const p=document.createElement('i');p.style.left=(i*9+2)+'%';p.style.animationDelay=(-i*4)+'s';p.style.animationDuration=(24+i*2)+'s';document.querySelector('.petals').append(p);}
+document.addEventListener('click',e=>{
+ if(reduce.matches||document.querySelectorAll('.tap-ripple').length>3||e.target.closest('input,textarea,select'))return;
+ let x=e.clientX,y=e.clientY;
+ if(e.detail===0){const r=e.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2;}
+ const host=document.querySelector('dialog[open]')||document.body;
+ const ring=document.createElement('span');ring.className='tap-ripple';ring.setAttribute('aria-hidden','true');ring.style.left=x+'px';ring.style.top=y+'px';host.append(ring);setTimeout(()=>ring.remove(),700);
+ for(let i=0;i<6;i++){
+  const spark=document.createElement('span');spark.className='tap-spark';spark.textContent=i%2?'✧':'♡';spark.setAttribute('aria-hidden','true');
+  const angle=(Math.PI*2*i/6)-Math.PI/2,distance=28+Math.random()*35;
+  spark.style.cssText='left:'+x+'px;top:'+y+'px;--x:'+(Math.cos(angle)*distance)+'px;--y:'+(Math.sin(angle)*distance-18)+'px;--r:'+((Math.random()-.5)*50)+'deg;--size:'+(11+Math.random()*6)+'px;--color:'+(i%2?'#b18b58':'#a15f80');
+  host.append(spark);setTimeout(()=>spark.remove(),900);
+ }
+});
+setInterval(updateCountdown,30000);if(!validFood())state.confirmed=false;go(state.step,false);
 </script></body></html>
