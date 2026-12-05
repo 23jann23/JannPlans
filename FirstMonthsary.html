@@ -45,6 +45,19 @@ button:active{filter:brightness(.97)}
 .email-actions button{white-space:nowrap}
 #email-status{background:#e9dbe3;border-radius:12px;padding:14px 18px}
 @media(max-width:600px){.email-actions{flex-direction:column}.email-actions button{width:100%}}
+
+.receipt-card{max-width:640px;margin:15px auto 55px;text-align:center;padding:44px 40px 30px;border:1px solid #dcc2cf;border-radius:28px;background:linear-gradient(150deg,#fffaf5,#f8e9ef);box-shadow:0 20px 65px #763f5812;position:relative}
+.receipt-heart{font:62px/1 var(--serif);color:#a76584;margin-bottom:22px}
+.receipt-card h2{font:500 clamp(48px,9vw,68px)/1.08 var(--serif);margin:22px 0}.receipt-card h2 em{color:var(--berry)}
+.receipt-lede{color:var(--muted);font-size:17px;line-height:1.8}
+.receipt-date{padding:22px 0;margin:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:8px}
+.receipt-date span{font-size:12px;letter-spacing:2px;color:var(--berry)}
+.receipt-date strong{font:500 32px/1.2 var(--serif)}
+.receipt-picks{display:grid;gap:16px;margin:25px 0}
+.receipt-picks dt{font-size:13px;color:var(--muted);margin-bottom:4px}.receipt-picks dd{font-weight:500;margin:0;font-size:18px;overflow-wrap:anywhere}
+.receipt-email{font-size:15px;color:var(--berry);overflow-wrap:anywhere}.receipt-calendar{display:inline-block;text-decoration:none;margin:12px 0;max-width:100%}
+.receipt-signature{font-size:15px;line-height:1.8;margin:28px 0}.receipt-signature em{font:italic 28px/1.8 var(--serif);color:var(--berry)}
+@media(max-width:600px){.receipt-card{padding:32px 21px 24px;border-radius:22px}.receipt-calendar{font-size:14px;padding:15px 18px}.receipt-lede{font-size:16px}}
 </style></head><body>
 <div class="romantic-sky" aria-hidden="true"></div><div class="petals" aria-hidden="true"></div><div class="shell">
 <header class="topbar"><div class="wordmark">Hayley <span>&</span> Jann <span>♡</span></div><div class="top-right"><span class="date-top">DECEMBER 12, 2026</span></div></header>
@@ -54,24 +67,32 @@ button:active{filter:brightness(.97)}
 <section id="view-1" class="view page" aria-labelledby="adventure-title" hidden><div class="page-intro"><span class="eyebrow">Choose our setting</span><h2 id="adventure-title" tabindex="-1">Where shall we<br><em>make a memory?</em></h2><p>Two little possibilities. Both include holding my hand.</p></div><div class="cards" id="adventure-cards"></div><p id="adventure-status" class="selection-status" role="status" aria-live="polite"></p><div class="actions"><button class="text-button" data-back="0">Back to our invitation</button><button class="primary" id="adventure-next" disabled>Now, about dinner ♡</button></div><p class="selection-note">No wrong choice. I’m mostly excited about the company.</p></section>
 <section id="view-2" class="view page" aria-labelledby="food-title" hidden><div class="page-intro"><span class="eyebrow" id="food-context"></span><h2 id="food-title" tabindex="-1">What’s my princess<br><em>craving? ♡</em></h2><p>An adventure deserves a delicious little ending.</p></div><div class="cards" id="food-cards"></div><div class="custom" id="custom-option"><button type="button" id="custom-toggle" aria-expanded="false" aria-controls="custom-body">Something else in mind? ♡ <span id="custom-indicator" aria-hidden="true">＋</span></button><div class="custom-body" id="custom-body" hidden><p>Tell your golden retriever what you’re craving. Your wish is my command, princess.</p><label for="custom-food">A restaurant or cuisine you’d love</label><textarea id="custom-food" maxlength="200" placeholder="Maybe a cozy spot you’ve been wanting to try…"></textarea><small>I’ll take care of finding our spot.</small></div></div><p id="food-status" class="selection-status" role="status" aria-live="polite"></p><div class="actions"><button class="text-button" data-back="1">Change our adventure</button><button class="primary" id="food-next" disabled>See our little day ♡</button></div><aside class="transport" aria-labelledby="transport-title"><div class="transport-top"><h3 id="transport-title">Passenger Princess Express ♡</h3><span class="confirmed">Transportation confirmed</span></div><div class="transport-grid"><div><small>Personal chauffeur</small><strong>Your golden retriever</strong></div><div><small>Vehicle</small><strong>Princess Mobile (Tesla)</strong></div><div><small>Fare</small><strong>One kiss</strong></div><div><small>Passenger duties</small><strong>Look cute and pick the music</strong></div></div><p class="chauffeur-joke">Additional kisses are accepted as tips. ♡</p><p class="traffic">Pickup time is subject to change depending on traffic. Unfortunately, your boyfriend can control the playlist but not California traffic.</p></aside></section>
 <section id="view-3" class="view page" aria-labelledby="plan-title" hidden><div class="page-intro"><span class="eyebrow" id="plan-eyebrow">A date with my favorite person</span><h2 id="plan-title" tabindex="-1">A little day.<br><em>A lot of us.</em></h2><p id="plan-intro">Here’s the chapter we’re about to write.</p></div><article class="ticket"><header class="ticket-header"><div><span class="eyebrow">Hayley & Jann</span><h3>Saturday, December 12</h3><span style="font-size:14px;color:var(--muted)">2026 · Our own little monthsary adventure</span></div><span class="ticket-heart" aria-hidden="true">♡</span></header><div class="ticket-content"><div class="plan-summary"><div><small>OUR ADVENTURE</small><strong id="summary-adventure"></strong><br><a id="summary-venue" target="_blank" rel="noopener noreferrer">A peek at the place</a></div><div><small>DINNER WITH YOU</small><strong id="summary-food"></strong><br><a id="summary-map" target="_blank" rel="noopener noreferrer">Find our food on Google Maps</a></div></div><ol class="timeline" id="timeline"></ol><p class="traffic">Transportation confirmed: your golden retriever is driving the Princess Mobile. Pickup time is tentative and subject to traffic. Unfortunately, your boyfriend can control the playlist but not California traffic.</p><div class="countdown" id="countdown" aria-label="Countdown to our date"></div></div></article><p class="love-note">Your adventure has been chosen, princess. Leave the rest to your golden retriever. All you have to do is show up, look cute, and let me love you. ♡</p><div class="actions" id="confirm-actions"><button class="text-button" data-back="2">Let me change something</button><button class="primary" id="confirm-plan">This is our day ♡</button></div><div class="share-panel" id="share-panel" hidden>
-<form id="confirmation-form" action="https://formsubmit.co/jannguevara23@gmail.com" method="POST">
+<form id="confirmation-form">
 <h3>A little date confirmation, just for you ♡</h3>
 <p>Leave your email and we’ll send your plans with a link to add our date to Google Calendar.</p>
 <label for="confirmation-email">Your email</label>
 <div class="email-actions"><input id="confirmation-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required maxlength="254" aria-describedby="email-help"><button class="primary" id="email-submit" type="submit">Send my confirmation ♡</button></div>
-<input type="hidden" name="name" value="Hayley">
-<input type="hidden" name="_subject" value="Our Next Chapter ♡ · December 12 date confirmation">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" id="email-next">
-<input type="hidden" name="_autoresponse" id="email-autoresponse">
-<input type="hidden" name="Our date plans" id="email-itinerary">
-<input type="hidden" name="Add to Google Calendar" id="email-calendar">
-<p class="booking-note" id="email-help">You may be asked to complete a quick verification before returning here. Jann gets a copy of your picks, too.</p>
+<p class="booking-note" id="email-help">A little keepsake of our day, sent with love. Jann gets a copy of your picks, too.</p>
 <p id="email-status" role="status" hidden></p>
 </form>
 <div class="actions"><button class="text-button" id="edit-plan">Edit our day</button></div>
 </div><p class="booking-note">All times are tentative and subject to change. We’ll confirm the final times together by text closer to our date. Jann will handle tickets, restaurant arrangements, and the details.</p><div class="mystery"><button id="mystery-heart" aria-label="Open one more little note">♡</button><p>Some things are better left as surprises, princess. ♡</p></div></section>
-</main>
+
+<section id="view-4" class="view page" hidden aria-labelledby="receipt-title">
+<div class="receipt-card">
+<div class="receipt-heart" aria-hidden="true">♡</div>
+<span class="eyebrow">One more page in our favorite story</span>
+<h2 id="receipt-title" tabindex="-1">It’s a date,<br><em>princess.</em></h2>
+<p class="receipt-lede">Our first monthsary adventure is chosen.<br>My favorite part? I get to spend it with you.</p>
+<div class="receipt-date"><span>SATURDAY</span><strong>December 12, 2026</strong><span>HAYLEY &amp; JANN</span></div>
+<dl class="receipt-picks"><div><dt>Our adventure</dt><dd id="receipt-adventure"></dd></div><div><dt>Dinner together</dt><dd id="receipt-food"></dd></div><div><dt>Your ride</dt><dd>Passenger Princess Express ♡</dd></div></dl>
+<p id="receipt-email" class="receipt-email" role="status"></p>
+<a class="primary receipt-calendar" id="receipt-calendar" target="_blank" rel="noopener noreferrer">Add our date to Google Calendar ♡</a>
+<p class="booking-note">All times are tentative. We’ll confirm them by text closer to our date.</p>
+<p class="receipt-signature">Leave the rest to your golden retriever.<br><em>Love, Jann ♡</em></p>
+<button class="text-button" id="receipt-edit">View or change our day</button>
+</div>
+</section></main>
 <footer class="footer"><span>Made with love by your golden retriever. ♡</span><details><summary>Photo credits & places</summary><p>Venue photographs: <a href="https://earartlagunabeach.com/pages/sawdust-festival" target="_blank" rel="noopener noreferrer">Sawdust / Ear Art</a> · <a href="https://www.latimes.com/entertainment-arts/story/2026-05-20/hospital-of-emotions-near-downtown-la-immersive-art-installation-mental-health" target="_blank" rel="noopener noreferrer">Hospital of Emotions / Los Angeles Times</a>. Food photographs: <a href="https://keiconcepts.info/brands/sup" target="_blank" rel="noopener noreferrer">SUP / Kei Concepts</a> · <a href="https://www.tacosloscholos.net/" target="_blank" rel="noopener noreferrer">Tacos Los Cholos</a> · <a href="https://local.yahoo.com/info-240382212-sonmari-los-angeles/" target="_blank" rel="noopener noreferrer">Sonmari / Yahoo Local</a> · <a href="https://www.holboxla.com/" target="_blank" rel="noopener noreferrer">Holbox</a>. Photos offer a peek; installations and dishes can vary.</p></details></footer></div>
 <dialog id="love-dialog" aria-labelledby="love-title"><span class="eyebrow">A little note, just for you</span><h2 id="love-title">My favorite part is you.</h2><p id="love-text">We can wander through Christmas lights or get lost in a room full of art. Getting to do it with you is the part I’m looking forward to most. I love you, princess. ♡</p><button class="secondary" id="close-love">Keep this little thought ♡</button></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -106,18 +127,54 @@ function calendarLink(){
  const params=new URLSearchParams({action:'TEMPLATE',text:'Our Next Chapter ♡ · Hayley & Jann',dates:start+'/20261213T040000Z',ctz:'America/Los_Angeles',location:a.name+', '+a.location,details:shareText()});
  return 'https://calendar.google.com/calendar/render?'+params.toString();
 }
-$('confirmation-form').addEventListener('submit',e=>{
- if(!state.confirmed||!validFood()){e.preventDefault();toast('Choose and confirm our day first, princess.');return;}
- const plan=shareText(),calendar=calendarLink();
- $('email-itinerary').value=plan;
- $('email-calendar').value=calendar;
- $('email-autoresponse').value='Hey Hayley,\n\nIt’s a date, princess! Here’s our next little adventure. Leave the details to your golden retriever. ♡\n\n'+plan+'\n\nAdd our date to Google Calendar:\n'+calendar+'\n\nWhen Google Calendar opens, select our shared calendar before saving. The calendar block runs through dessert; the rest of the evening stays spontaneous.\n\nLove,\nJann';
- $('email-next').value='https://23jann23.github.io/JannPlans/FirstMonthsary.html#email-confirmation';
- save();
- $('email-submit').disabled=true;
- $('email-submit').textContent='Opening verification…';
+
+const confirmationApi='https://jann-lets-make-plans.jannguevara23.chatgpt.site/api/first-monthsary';
+let emailBusy=false;
+function showReceipt(token,email){
+ $('receipt-adventure').textContent=adventures[state.adventure].name;
+ $('receipt-food').textContent=foodName();
+ $('receipt-email').textContent='Your confirmation is on its way to '+email+'. ♡';
+ $('receipt-calendar').href=calendarLink();
+ go(4);
+ history.replaceState(null,'',location.pathname+'#response='+token);
+ hearts($('receipt-title'));
+}
+$('confirmation-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(emailBusy)return;
+ if(!state.confirmed||!validFood()){toast('Choose and confirm our day first, princess.');return;}
+ const email=$('confirmation-email').value.trim(),c=current();
+ const payload={adventure:state.adventure,food:c.food,custom:c.food==='custom'?c.custom.trim():'',email};
+ const fingerprint=JSON.stringify(payload);
+ let request;try{request=JSON.parse(localStorage.getItem('hj-monthsary-email-request')||'null');}catch{}
+ if(!request||request.fingerprint!==fingerprint){request={id:crypto.randomUUID(),fingerprint};try{localStorage.setItem('hj-monthsary-email-request',JSON.stringify(request));}catch{}}
+ emailBusy=true;$('email-submit').disabled=true;$('email-submit').textContent='Sending a little love…';
+ $('email-status').hidden=false;$('email-status').textContent='Sending your date confirmation…';save();
+ try{
+  const r=await fetch(confirmationApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,requestId:request.id}),signal:AbortSignal.timeout(35000)});
+  const data=await r.json();
+  if(!r.ok||!data.ok)throw new Error(data.error||'We couldn’t send your confirmation. Your picks are still here. Please try again.');
+  if(data.emailStatus!=='sent')throw new Error('Your picks are saved, but the email service couldn’t send your confirmation. Please try again in a moment.');
+  $('email-status').hidden=true;
+  showReceipt(data.token,email);
+ }catch(error){$('email-status').textContent=error.name==='TimeoutError'?'The email service took a little too long. Your picks are safe. Please try again.':error.message||'We couldn’t connect. Please check your connection and try again.';}
+ finally{emailBusy=false;$('email-submit').disabled=false;$('email-submit').textContent='Send my confirmation ♡';}
 });
-window.addEventListener('pageshow',()=>{$('email-submit').disabled=false;$('email-submit').textContent='Send my confirmation ♡';});
+$('receipt-edit').onclick=()=>{history.replaceState(null,'',location.pathname);go(3);};
+async function loadReceipt(token){
+ $('toast').hidden=false;$('toast').textContent='Opening our little keepsake…';
+ try{
+  const r=await fetch(confirmationApi+'?response='+encodeURIComponent(token),{signal:AbortSignal.timeout(15000)});
+  const data=await r.json();if(!r.ok||!data.plan)throw Error(data.error||'Couldn’t open this keepsake.');
+  const p=data.plan;
+  if(!adventures[p.adventure]||!(branches[p.adventure].includes(p.food)||p.food==='custom'))throw Error('This keepsake has invalid selections.');
+  state.adventure=p.adventure;state.choices[p.adventure]={food:p.food,custom:p.custom||''};state.confirmed=true;save();
+  $('confirmation-email').value=p.email;
+  if(data.emailStatus==='sent'){showReceipt(token,p.email);$('receipt-email').textContent='Your date keepsake, with a little love from Jann. ♡';}
+  else{go(3);$('email-status').hidden=false;$('email-status').textContent='Your choices are saved. Send your confirmation below.';}
+ }catch(error){toast(error.message||'We couldn’t open the keepsake. Please try again.');}
+ finally{if($('toast').textContent==='Opening our little keepsake…')$('toast').hidden=true;}
+}
 $('confirm-plan').onclick=()=>{state.confirmed=true;save();renderPlan();hearts($('plan-title'));$('confirmation-email').focus({preventScroll:true});toast('It’s a date, princess. ♡');};$('edit-plan').onclick=()=>{state.confirmed=false;save();go(2);};$('begin').onclick=e=>{hearts(e.currentTarget);go(1);};$('adventure-next').onclick=()=>go(2);$('food-next').onclick=()=>go(3);document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(Number(b.dataset.back)));document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(Number(b.dataset.step)));
 function loveNote(){$('love-dialog').showModal();} $('secret-heart').onclick=loveNote;$('mystery-heart').onclick=loveNote;$('close-love').onclick=()=>$('love-dialog').close();$('love-dialog').addEventListener('click',e=>{if(e.target===$('love-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 const sky=document.querySelector('.romantic-sky');
@@ -144,10 +201,7 @@ document.addEventListener('click',e=>{
  }
 });
 setInterval(updateCountdown,30000);if(!validFood())state.confirmed=false;go(state.step,false);
-if(location.hash==='#email-confirmation'&&validFood()&&state.confirmed){
- go(3,false);
- $('email-status').hidden=false;
- $('email-status').textContent='Check your inbox for your confirmation, princess. You can add our date to the shared calendar using the link in the email. If it hasn’t arrived, check spam or try again.';
- history.replaceState(null,'',location.pathname+location.search);
-}
+const responseMatch=location.hash.match(/^#response=([a-f0-9]{64})$/);
+if(responseMatch)loadReceipt(responseMatch[1]);
+else if(state.step===4)go(3,false);
 </script></body></html>
